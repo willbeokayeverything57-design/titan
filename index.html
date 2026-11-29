@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Programming Model Solver | MS102</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="assets/uep-logo.png" alt="UEP logo"><div>Linear Programming<br><span>Model Solver</span></div></div>
+  <button class="menu-btn" id="menuBtn">Menu</button>
+  <nav id="mainNav">
+    <button class="nav-link active" data-page="home">Home</button>
+    <button class="nav-link" data-page="lpmodel">LP Model</button>
+    <button class="nav-link" data-page="graphical">Graphical Method</button>
+    <button class="nav-link" data-page="corner">Corner Principle</button>
+    <button class="nav-link" data-page="simplex">Simplex Method</button>
+    <button class="nav-link" data-page="modules">Modules</button>
+    <button class="nav-link" data-page="developers">Developers</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active-page">
+  <div class="hero">
+    <p class="eyebrow">MS102 · QUANTITATIVE METHODS</p>
+    <h1>Linear Programming<br><span>Model Solver</span></h1>
+    <p>Build a linear programming model and study its solution through four methods with step-by-step explanations.</p>
+    <button class="primary" data-go="lpmodel">Open LP Model</button>
+  </div>
+  <div class="info-grid">
+    <article><h3>01 · LP Model</h3><p>Enter a problem to build its mathematical model.</p><button class="secondary" data-go="lpmodel">Open LP Model</button></article>
+    <article><h3>02 · Graphical Method</h3><p>Enter a separate two-variable problem and graph its feasible region.</p><button class="secondary" data-go="graphical">Open Graphical</button></article>
+    <article><h3>03 · Corner Principle</h3><p>Enter another problem and evaluate its feasible corner points.</p><button class="secondary" data-go="corner">Open Corner Principle</button></article>
+    <article><h3>04 · Simplex Method</h3><p>Enter a problem and view its tableau iterations and pivotal elimination.</p><button class="secondary" data-go="simplex">Open Simplex</button></article>
+  </div>
+</section>
+
+<section id="lpmodel" class="page">
+  <div class="section-head"><p class="eyebrow">SOLVER 01</p><h2>LP Model</h2><p>Enter a maximization problem to build its mathematical model. This solver works independently.</p></div>
+  <div class="panel">
+    <label for="modelObjective">Objective coefficients</label><input id="modelObjective" value="3, 4" placeholder="Example: 3, 4"><p class="hint">Example: 3, 4 means Max Z = 3X1 + 4X2.</p>
+    <label for="modelConstraints">Constraints (one per line)</label><textarea id="modelConstraints" rows="5">2, 1 <= 8
+1, 0 <= 5
+0, 1 <= 6</textarea><p class="hint">Format: coefficients <= RHS. Use comma-separated coefficients.</p>
+    <button class="primary" id="modelBtn">Build LP Model</button><button class="secondary" id="modelReset">Reset Example</button><div id="modelError" class="error" role="alert"></div>
+  </div><div id="modelResult" class="results" aria-live="polite"></div>
+</section>
+<section id="graphical" class="page">
+  <div class="section-head"><p class="eyebrow">SOLVER 02</p><h2>Graphical Method</h2><p>Enter a different two-variable maximization problem. This page only runs the Graphical Method.</p></div>
+  <div class="panel">
+    <label for="graphObjective">Objective coefficients</label><input id="graphObjective" value="3, 2" placeholder="Example: 3, 2"><p class="hint">Example: 3, 2 means Max Z = 3X1 + 2X2.</p>
+    <label for="graphConstraints">Constraints (one per line)</label><textarea id="graphConstraints" rows="5">1, 1 <= 8
+1, 0 <= 5
+0, 1 <= 6</textarea><p class="hint">Format: coefficients <= RHS. Exactly two decision variables are required.</p>
+    <button class="primary" id="graphBtn">Graph This Problem</button><button class="secondary" id="graphReset">Reset Example</button><div id="graphError" class="error" role="alert"></div>
+  </div><div id="graphResult" class="results" aria-live="polite"></div>
+</section>
+<section id="corner" class="page">
+  <div class="section-head"><p class="eyebrow">SOLVER 03</p><h2>Corner Principle</h2><p>Enter a separate two-variable problem to find and evaluate its feasible corner points.</p></div>
+  <div class="panel">
+    <label for="cornerObjective">Objective coefficients</label><input id="cornerObjective" value="3, 2" placeholder="Example: 3, 2"><p class="hint">Example: 3, 2 means Max Z = 3X1 + 2X2.</p>
+    <label for="cornerConstraints">Constraints (one per line)</label><textarea id="cornerConstraints" rows="5">1, 1 <= 8
+1, 0 <= 5
+0, 1 <= 6</textarea><p class="hint">Format: coefficients <= RHS. Exactly two decision variables are required.</p>
+    <button class="primary" id="cornerBtn">Find Corner Points</button><button class="secondary" id="cornerReset">Reset Example</button><div id="cornerError" class="error" role="alert"></div>
+  </div><div id="cornerResult" class="results" aria-live="polite"></div>
+</section>
+<section id="simplex" class="page">
+  <div class="section-head"><p class="eyebrow">SOLVER 04</p><h2>Simplex Method</h2><p>Enter a separate maximization problem. View each tableau, pivot selection, and complete pivotal elimination.</p></div>
+  <div class="panel">
+    <label for="simplexObjective">Objective coefficients</label><input id="simplexObjective" value="8, 10" placeholder="Example: 8, 10"><p class="hint">Example: 8, 10 means Max Z = 8X1 + 10X2.</p>
+    <label for="simplexConstraints">Constraints (one per line)</label><textarea id="simplexConstraints" rows="5">2, 1 <= 50
+1, 2 <= 70</textarea><p class="hint">Format: coefficients <= RHS. Supports maximization, ≤ constraints, and non-negative RHS values.</p>
+    <button class="primary" id="simplexBtn">Solve by Simplex</button><button class="secondary" id="simplexReset">Reset Example</button><div id="simplexError" class="error" role="alert"></div>
+  </div><div id="simplexResult" class="results" aria-live="polite"></div>
+</section>
+<section id="modules" class="page">
+  <div class="section-head"><p class="eyebrow">LEARNING MATERIALS</p><h2>Modules</h2><p>Download the MS102 course materials supplied for this project.</p></div>
+  <div class="module-list" id="moduleList"></div>
+</section>
+
+<section id="developers" class="page">
+  <div class="section-head"><p class="eyebrow">OUR GROUP</p><h2>Developers</h2><p>BSIT-2H · University of Eastern Philippines</p></div>
+  <div class="member-grid">
+    <article class="member"><img src="assets/members/member-1.jpeg" alt="Anonymous replaceable member photo"><h3>Jay Ann Villanueva</h3><p class="hint">“Mathematics teaches us that every decision matters, and every calculation brings us closer to the best solution.”</p></article>
+    <article class="member"><img src="assets/members/member-2.jpeg" alt="Anonymous replaceable member photo"><h3>Merry Cris Barcelona Basarte</h3><p class="hint">"if there is no struggle, there is no progress"</p></article>
+    <article class="member"><img src="assets/members/member-3.jpeg" alt="Anonymous replaceable member photo"><h3>John Paul Dasig</h3><p class="hint">“Every problem has a solution waiting to be discovered through logical thinking, careful analysis, and smart decisions.”</p></article>
+    <article class="member"><img src="assets/members/member-4.jpeg" alt="Anonymous replaceable member photo"><h3>Brent Gillian Treñoza</h3><p class="hint">“Success in problem-solving begins with understanding the problem and finding the most effective solution.”</p></article>
+    <article class="member"><img src="assets/members/member-5.jpeg" alt="Anonymous replaceable member photo"><h3>Cherry Ann Perol</h3><p class="hint">"Do your best, and let God do the rest"</p></article>
+  </div>
+
+  <article class="member"><img src="assets/professor-placeholder.jpeg" alt="Anonymous replaceable member photo"><h2>Instructor. Norcelito Galvan</h2><p class="hint">Instructor of Quantitative Methods who guides students in applying mathematical models in real-world decision problems.</p></article>
+
+</section>
+</main>
+<footer>
+  <strong>Linear Programming Model Solver</strong>
+  <p>MS102 – Quantitative Methods · University of Eastern Philippines, Catarman, Northern Samar</p>
+  <small>© 2026 BSIT-2H. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
